@@ -78,6 +78,10 @@ trigger: always_on
   `~/.gemini/config/claude-worker-runs/`. You can delete finished ones at any time.
 - A worker is a normal Claude Code session. Claude Code itself talks to Anthropic and saves its
   history in `~/.claude/`, exactly as when you run `claude` yourself.
+- The skill only invokes the unmodified official `claude` CLI locally under your own login. It
+  never extracts OAuth tokens, reads keychains, or proxies credentials. Keep usage within normal
+  personal development; for shared team or always-on production automation, use standard Anthropic
+  API keys.
 
 ## Configuration
 
