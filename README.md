@@ -4,6 +4,12 @@ An [Antigravity](https://antigravity.google) plugin that hands coding tasks to
 [Claude Code](https://claude.com/claude-code) workers on your own Claude subscription, and shows
 what they are doing in a live panel.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/preview-light.png" />
+  <img alt="Claude Worker UI live side-pane panel inside Antigravity" src="assets/preview-light.png" width="100%" />
+</picture>
+
 It bundles two parts:
 
 - **`/claude-worker` skill**: Antigravity plans and reviews; a local `claude -p` process writes the
