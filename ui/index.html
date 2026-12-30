@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude CLI</title>
+    <style>/*__STYLES__*/</style>
+  </head>
+  <body>
+    <!-- app.ts adds the icons -->
+    <aside class="rail" id="rail" aria-label="Sessions">
+      <header class="rail-head">
+        <h1 id="brand">Claude</h1>
+        <span class="running-count" id="running-count" hidden></span>
+      </header>
+      <ul class="sessions" id="sessions"></ul>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <main class="pane">
+      <header class="bar">
+        <button
+          type="button"
+          id="drawer"
+          class="ghost icon-button"
+          aria-label="Sessions"
+          aria-controls="rail"
+          aria-expanded="false"
+        ></button>
+        <div class="bar-title">
+          <h2 id="name"></h2>
+          <span class="bar-status" id="status" hidden></span>
+        </div>
+        <button type="button" id="files-toggle" class="ghost" aria-controls="files" aria-expanded="false" hidden>
+          <span id="files-count"></span>
+        </button>
+        <button
+          type="button"
+          id="info-toggle"
+          class="ghost icon-button"
+          aria-label="Session details"
+          aria-controls="info"
+          aria-expanded="false"
+          hidden
+        ></button>
+      </header>
+      <section class="tray" id="files" aria-label="Touched files" hidden></section>
+      <section class="tray" id="info" aria-label="Session details" hidden></section>
+      <p class="banner" id="banner" role="alert" hidden></p>
+      <div class="scroll" id="scroll">
+        <p class="empty" id="empty">Loading sessions…</p>
+        <div class="thread" id="thread" hidden></div>
+      </div>
+    </main>
+
+    <p class="toast" id="toast" role="status" hidden></p>
+    <script>/*__SCRIPT__*/</script>
+  </body>
+</html>

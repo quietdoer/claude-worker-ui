@@ -1,0 +1,23 @@
+{
+  "name": "claude-worker-ui",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quietdoer/claude-worker-ui.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "esbuild": "^0.25.0",
+    "zod": "^3.25.0"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "claude-worker-ui",
+  "displayName": "Claude Worker UI",
+  "description": "Delegate coding tasks to local Claude Code CLI workers on your Claude subscription and monitor live progress in an Antigravity side-pane panel.",
+  "version": "0.2.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "quietdoer",
+    "url": "https://github.com/quietdoer"
+  },
+  "homepage": "https://github.com/quietdoer/claude-worker-ui",
+  "repository": "https://github.com/quietdoer/claude-worker-ui",
+  "license": "MIT",
+  "keywords": ["claude", "claude-code", "worker", "monitor", "mcp-app"],
+  "suggestedPrompts": [
+    "Open the Claude Worker UI panel",
+    "Delegate this implementation task to a Claude worker",
+    "Inspect the latest Claude worker run and touched files"
+  ]
+}

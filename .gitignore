@@ -1,0 +1,8 @@
+# dist/app.html and dist/server.mjs are committed on purpose, so that `agy plugin install`
+# works without `npm install`. Do not add dist/ here.
+node_modules/
+__pycache__/
+.DS_Store
+*.log
+*.bak
+.env

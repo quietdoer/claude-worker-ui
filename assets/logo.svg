@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Claude Worker UI">
+  <rect x="13" y="13" width="102" height="102" rx="24" fill="#D9633F"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 38l13 12-13 12"/>
+    <path d="M58 62h18"/>
+    <path d="M32 88h14l8-12 12 22 8-10h22" stroke="#FFE0B8"/>
+  </g>
+</svg>

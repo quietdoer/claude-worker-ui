@@ -1,0 +1,861 @@
+/*
+ * Claude's warm palette, as light-dark(light, dark). The host's data-theme picks the side; without
+ * one, the system setting does. The host's own color variables are left out on purpose: they are
+ * cool grays.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#faf9f5, #262624);
+  --rail-bg: light-dark(#f3f1ea, #1f1f1d);
+  --bubble-bg: light-dark(#ece9e0, #32322f);
+  --bubble-border: light-dark(rgba(20, 20, 19, 0.08), rgba(255, 252, 245, 0.08));
+  --code-bg: light-dark(#f1efe7, #1c1c1a);
+  --hover-bg: light-dark(rgba(20, 20, 19, 0.045), rgba(255, 252, 245, 0.05));
+  --selected-bg: light-dark(rgba(20, 20, 19, 0.075), rgba(255, 252, 245, 0.09));
+  --border: light-dark(rgba(20, 20, 19, 0.08), rgba(255, 252, 245, 0.08));
+  --scrollbar: light-dark(rgba(20, 20, 19, 0.16), rgba(255, 252, 245, 0.16));
+  --text: light-dark(#141413, #eceae3);
+  --text-soft: light-dark(#5c5952, #aba79e);
+  --text-faint: light-dark(#8c887e, #7e7b73);
+  --accent: light-dark(#d97757, #de7e5d);
+  --accent-hover: light-dark(#c6613f, #e88e6f);
+  --accent-soft: light-dark(rgba(217, 119, 87, 0.12), rgba(222, 126, 93, 0.15));
+  --success: light-dark(#2f7d4e, #5dc287);
+  --warning: light-dark(#b46914, #e5a952);
+  --danger: light-dark(#c53f36, #ea7a72);
+
+  /* app.ts sets --font-sans to the host's font, so the panel reads like the rest of Antigravity. */
+  --sans: var(--font-sans, -apple-system), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bar-height: 48px;
+  --ease: 140ms ease;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-color: var(--scrollbar) transparent;
+  scrollbar-width: thin;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+pre,
+blockquote {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+.icon-more {
+  stroke-width: 2.2; /* the dots are only as large as the stroke */
+}
+
+/* A status class sets --tone; the marks and labels inside it pick the color up. */
+.active {
+  --tone: var(--accent);
+  --tone-soft: var(--accent-soft);
+}
+
+.idle {
+  --tone: var(--warning);
+  --tone-soft: color-mix(in srgb, var(--warning) 13%, transparent);
+}
+
+.error {
+  --tone: var(--danger);
+  --tone-soft: color-mix(in srgb, var(--danger) 13%, transparent);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.5;
+    transform: scale(0.86);
+  }
+}
+
+.ghost {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background var(--ease), color var(--ease);
+}
+
+.icon-button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.ghost:hover,
+.ghost[aria-expanded="true"] {
+  background: var(--hover-bg);
+  color: var(--text);
+}
+
+.ghost.warning {
+  color: var(--warning);
+}
+
+/* Rail */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--rail-bg);
+  border-right: 1px solid var(--border);
+}
+
+.rail-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar-height);
+  padding: 0 16px;
+}
+
+h1 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 .icon {
+  color: var(--accent);
+}
+
+.running-count {
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.sessions {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  align-content: start;
+  min-height: 0;
+  padding: 4px 8px 16px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.sessions-label {
+  padding: 2px 12px;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+* + .sessions-label {
+  margin-top: 14px;
+}
+
+.session {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
+  gap: 2px 9px;
+  align-items: center;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-align: left;
+  transition: background var(--ease);
+}
+
+.session:hover {
+  background: var(--hover-bg);
+}
+
+.session[aria-current="true"] {
+  background: var(--selected-bg);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tone, var(--text-faint));
+}
+
+.active > .dot {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* Finished is the normal state, so it gets no mark, only the space that keeps titles aligned. */
+.session.completed .dot {
+  visibility: hidden;
+}
+
+.session-title,
+.session-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.session-time {
+  color: var(--text-faint);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-line {
+  grid-column: 2 / -1;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.session.active .session-line {
+  color: var(--text-soft);
+}
+
+/* Session header */
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  height: var(--bar-height);
+  padding: 0 16px 0 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Only the narrow layout has a drawer. */
+#drawer,
+.scrim {
+  display: none;
+}
+
+.bar-title {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+h2 {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+}
+
+.bar-status {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tone-soft);
+  color: var(--tone);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.tray {
+  flex: none;
+  max-height: 40vh;
+  padding: 14px 24px;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.file-link {
+  padding: 0;
+  color: var(--text-soft);
+  font: 12.5px/1.6 var(--mono);
+  text-align: left;
+  overflow-wrap: anywhere;
+  transition: color var(--ease);
+}
+
+.file-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.tray .file-link {
+  display: block;
+  padding: 2px 0;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 6px 16px;
+}
+
+.info dt {
+  color: var(--text-faint);
+}
+
+.info dd {
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.info .warning {
+  color: var(--warning);
+}
+
+/* The negative margin keeps the button from making its row taller than the others. */
+.info .icon-button {
+  width: 24px;
+  height: 24px;
+  margin: -2px 0 -2px 4px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.banner {
+  flex: none;
+  padding: 8px 24px;
+  border-bottom: 1px solid var(--border);
+  color: var(--danger);
+  font-size: 13px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Conversation */
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.empty {
+  padding: 96px 24px;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+}
+
+.msg-user {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 13px 18px;
+  border: 1px solid var(--bubble-border);
+  border-radius: 18px;
+  background: var(--bubble-bg);
+}
+
+.msg-user.clamped .msg-user-body {
+  max-height: 176px;
+  overflow: hidden;
+}
+
+/* A mask fades the text itself, so it works on any background. */
+.msg-user.clamped:not(.short) .msg-user-body {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+}
+
+.msg-user.short .more {
+  display: none;
+}
+
+.more {
+  margin-top: 8px;
+  padding: 0;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: color var(--ease);
+}
+
+.more:hover {
+  color: var(--accent);
+}
+
+.notice {
+  color: var(--text-faint);
+  font-size: 12.5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.notice.failed,
+.prose.failed {
+  color: var(--danger);
+}
+
+.thread-status {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.thread-status .icon {
+  margin-top: 3px; /* centers the mark on the first line */
+  color: var(--tone, var(--text-faint));
+}
+
+.thread-status.active .icon {
+  animation: breathe 2.2s ease-in-out infinite;
+}
+
+.thread-status span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Tool calls */
+
+.tool-group {
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+.tool-group summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: fit-content;
+  max-width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  line-height: 20px;
+  cursor: pointer;
+  list-style: none;
+  transition: background var(--ease), color var(--ease);
+}
+
+.tool-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-group summary:hover {
+  background: var(--hover-bg);
+  color: var(--text-soft);
+}
+
+.tool-group summary .icon {
+  transition: transform var(--ease);
+}
+
+.tool-group[open] summary .icon {
+  transform: rotate(90deg);
+}
+
+.tool-summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.failed-count {
+  flex: none;
+  color: var(--danger);
+}
+
+/* The guide line drops from the center of the chevron above it. */
+.steps {
+  margin: 6px 0 4px 7px;
+  padding-left: 14px;
+  border-left: 1.5px solid var(--border);
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 13px minmax(34px, max-content) minmax(0, 1fr);
+  gap: 0 8px;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.step-name {
+  color: var(--text-soft);
+}
+
+.step-target {
+  overflow: hidden;
+  font: 12.5px/1.65 var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.step .file-link {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.step .file-link:hover {
+  color: var(--text);
+}
+
+.step-error {
+  grid-column: 3;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+}
+
+.steps .more {
+  margin: 0;
+  padding: 2px 0;
+}
+
+/* Rendered Markdown, in replies and in prompts */
+
+.prose {
+  display: flow-root;
+  font-size: 14.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.prose > * + *,
+.prose blockquote > * + *,
+.prose li > * + * {
+  margin-top: 12px;
+}
+
+.prose p {
+  white-space: pre-line;
+}
+
+.prose h3,
+.prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.prose h3 {
+  font-size: 16.5px;
+}
+
+.prose h3.large {
+  font-size: 19px;
+}
+
+.prose h4 {
+  font-size: 14.5px;
+}
+
+.prose > * + h3 {
+  margin-top: 26px;
+}
+
+.prose > * + h4 {
+  margin-top: 20px;
+}
+
+.prose > h3 + *,
+.prose > h4 + * {
+  margin-top: 8px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 22px;
+}
+
+.prose li + li,
+.prose li > ul,
+.prose li > ol {
+  margin-top: 5px;
+}
+
+.prose li::marker {
+  color: var(--text-faint);
+}
+
+.prose code {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--code-bg);
+  font: 12.5px var(--mono);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.prose pre {
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--code-bg);
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.prose blockquote {
+  padding-left: 14px;
+  border-left: 2.5px solid var(--accent);
+  color: var(--text-soft);
+}
+
+.prose hr {
+  height: 1px;
+  margin: 24px 0;
+  border: 0;
+  background: var(--border);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.prose th,
+.prose td {
+  min-width: 72px;
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--code-bg);
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.prose td {
+  border-top: 1px solid var(--border);
+}
+
+/* Prompts sit in a card: smaller type and tighter spacing. */
+.msg-user .prose {
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.msg-user .prose > * + * {
+  margin-top: 8px;
+}
+
+.msg-user .prose h3,
+.msg-user .prose h4 {
+  font-size: 14px;
+}
+
+.msg-user .prose h3.large {
+  font-size: 15px;
+}
+
+.msg-user .prose > * + h3,
+.msg-user .prose > * + h4 {
+  margin-top: 14px;
+}
+
+.msg-user .prose pre {
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.msg-user .prose hr {
+  margin: 14px 0;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  left: 16px;
+  z-index: 3;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 13px;
+}
+
+/* Narrow: the conversation takes the whole pane and the rail slides over it. */
+@media (max-width: 719.98px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail,
+  .scrim {
+    position: fixed;
+    z-index: 2;
+    visibility: hidden;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+  }
+
+  .rail {
+    inset: 0 auto 0 0;
+    width: 84%;
+    max-width: 300px;
+    transform: translateX(-100%);
+  }
+
+  /* Comes after the rail in the document, so it needs a lower layer. */
+  .scrim {
+    display: block;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.28);
+    opacity: 0;
+  }
+
+  .drawer-open .rail,
+  .drawer-open .scrim {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  #drawer {
+    display: inline-flex;
+  }
+
+  .bar {
+    padding: 0 10px;
+  }
+
+  .bar-title {
+    padding: 0 6px;
+  }
+
+  .tray,
+  .banner {
+    padding-inline: 18px;
+  }
+
+  .thread {
+    padding: 20px 18px 44px;
+  }
+
+  .msg-user {
+    max-width: 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
